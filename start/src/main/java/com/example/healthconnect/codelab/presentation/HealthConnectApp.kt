@@ -61,9 +61,14 @@ fun HealthConnectApp(healthConnectManager: HealthConnectManager) {
         TopAppBar(
           title = {
             val titleId = when (currentRoute) {
-              Screen.ExerciseSessions.route -> Screen.ExerciseSessions.titleId
-              Screen.InputReadings.route -> Screen.InputReadings.titleId
-              Screen.DifferentialChanges.route -> Screen.DifferentialChanges.titleId
+              Screen.SleepSessions.route -> Screen.SleepSessions.titleId
+              Screen.StepsSessions.route -> Screen.StepsSessions.titleId
+              Screen.DistanceSessions.route -> Screen.DistanceSessions.titleId
+              Screen.ActiveCaloriesSessions.route -> Screen.ActiveCaloriesSessions.titleId
+              Screen.RestingHeartRate.route -> Screen.RestingHeartRate.titleId
+              Screen.HeartRate.route -> Screen.HeartRate.titleId
+              Screen.RespiratoryRate.route -> Screen.RespiratoryRate.titleId
+              Screen.HeartRateVariability.route -> Screen.HeartRateVariability.titleId
               else -> R.string.app_name
             }
             Text(stringResource(titleId))

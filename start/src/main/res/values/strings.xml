@@ -16,10 +16,15 @@
 
   <!-- Screen titles -->
   <string name="welcome_screen">Welcome screen</string>
-  <string name="exercise_sessions">Exercise sessions</string>
-  <string name="exercise_session_detail">Exercise session detail</string>
-  <string name="sleep_sessions">Sleep sessions</string>
+  <string name="sleep_sessions">Sleep</string>
   <string name="sleep_session_detail">Sleep session detail</string>
+  <string name="steps_sessions">Steps</string>
+  <string name="distance_sessions">Distance</string>
+  <string name="active_calories_sessions">Active Calories</string>
+  <string name="resting_heart_rate_sessions">Resting Heart Rate</string>
+  <string name="heart_rate_sessions">Heart Rate</string>
+  <string name="respiratory_rate_sessions">Respiratory Rate</string>
+  <string name="hrv_sessions">Heart Rate Variability</string>
   <string name="differential_changes">Changes</string>
 
   <!-- Welcome screen -->
@@ -65,30 +70,6 @@
   <string name="permissions_button_label">Request permissions</string>
   <string name="not_available_abbrev">N/A</string>
 
-  <!-- Exercise Session screen -->
-  <string name="insert_exercise_session">Insert session</string>
-  <string name="no_title">[No title]</string>
-  <string name="delete_button">Delete</string>
-  <string name="request_background_read">Request Background Read</string>
-  <string name="background_read_is_not_available">Background Read is not available</string>
-  <string name="read_steps_in_background">Read steps in background</string>
-  <string name="request_history_read">Request History Read</string>
-  <string name="history_read_is_not_available">History Read is not available</string>
-
-  <!-- Exercise Session detail screen -->
-  <string name="total_active_duration">Total active duration</string>
-  <string name="total_steps">Total steps</string>
-  <string name="total_distance">Total distance</string>
-  <string name="total_energy">Total calories</string>
-  <string name="hr_stats">HR stats (bpm)</string>
-  <string name="hr_series">HR series (bpm)</string>
-  <string name="speed_stats">Speed stats (m/s)</string>
-  <string name="speed_series">Speed series (m/s)</string>
-  <string name="min_label">Min</string>
-  <string name="max_label">Max</string>
-  <string name="avg_label">Avg</string>
-  <string name="label_and_value">%1$s: %2$s</string>
-
   <!-- Sleep Session screen -->
   <string name="generate_sleep_data">Generate sleep data</string>
   <string-array name="sleep_notes_array">
@@ -102,37 +83,6 @@
   <string name="sleep_duration">Duration:</string>
   <string name="sleep_time">Time:</string>
   <string name="sleep_stages">Sleep stages:</string>
-
-  <!-- Input Readings detail screen -->
-  <string name="input_readings">Record weight</string>
-  <string name="delete_button_readings">Delete</string>
-  <string name="weight_input">New Record (Kg)</string>
-  <string name="add_readings_button">Add</string>
-  <string name="previous_readings"> Previous Measurements </string>
-  <string name="weekly_avg"> Weekly Average </string>
-  <string name="kilograms">Kg\u0020</string>
-  <string name="valid_weight_error_message"> Weight must be between 0 and 1000</string>
-
-  <!-- Differential changes screen -->
-  <string name="differential_changes_title_text">Enabling differential change tracking obtains a token that can be used later for obtaining any subsequent changes</string>
-  <string name="differential_changes_continuation_text">Click on the button below to get any new changes that have taken place in Health Connnect since the token was obtained.</string>
-  <string name="differential_changes_switch_text">Track changes</string>
-  <string name="differential_changes_button_text">"Get new changes"</string>
-  <string name="differential_changes_empty">No changes found</string>
-  <string name="differential_changes_current_token">Current token: %1$s</string>
-  <string name="differential_changes_upserted">Upserted:</string>
-  <string name="differential_changes_deleted">Deleted:</string>
-
-  <string name="differential_changes_type_exercise_session">Exercise session</string>
-  <string name="differential_changes_type_exercise_event">Exercise event</string>
-  <string name="differential_changes_type_speed_series">Speed series</string>
-  <string name="differential_changes_type_heart_rate_series">Heart rate series</string>
-  <string name="differential_changes_type_total_calories">Total calories</string>
-  <string name="differential_changes_type_steps">Steps</string>
-  <string name="differential_changes_type_sleep_session">Sleep session</string>
-  <string name="differential_changes_type_sleep_stage">Sleep stage</string>
-  <string name="differential_changes_type_distance">Distance</string>
-  <string name="differential_changes_type_weight">Weight</string>
 
   <!-- Health Connect settings -->
   <string name="settings">Settings</string>

@@ -1,4 +1,6 @@
-/*
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '0.10.0'
+}/*
  * Copyright (C) 2022 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -23,5 +25,3 @@ dependencyResolutionManagement {
 }
 rootProject.name = "Health Connect Codelab"
 include ':start'
-include ':finished'
-

@@ -27,20 +27,27 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navDeepLink
 import com.example.healthconnect.codelab.data.HealthConnectManager
 import com.example.healthconnect.codelab.presentation.screen.WelcomeScreen
-import com.example.healthconnect.codelab.presentation.screen.changes.DifferentialChangesScreen
-import com.example.healthconnect.codelab.presentation.screen.changes.DifferentialChangesViewModel
-import com.example.healthconnect.codelab.presentation.screen.changes.DifferentialChangesViewModelFactory
-import com.example.healthconnect.codelab.presentation.screen.exercisesession.ExerciseSessionScreen
-import com.example.healthconnect.codelab.presentation.screen.exercisesession.ExerciseSessionViewModel
-import com.example.healthconnect.codelab.presentation.screen.exercisesession.ExerciseSessionViewModelFactory
-import com.example.healthconnect.codelab.presentation.screen.exercisesessiondetail.ExerciseSessionDetailScreen
-import com.example.healthconnect.codelab.presentation.screen.exercisesessiondetail.ExerciseSessionDetailViewModel
-import com.example.healthconnect.codelab.presentation.screen.exercisesessiondetail.ExerciseSessionDetailViewModelFactory
-import com.example.healthconnect.codelab.presentation.screen.inputreadings.InputReadingsScreen
-import com.example.healthconnect.codelab.presentation.screen.inputreadings.InputReadingsViewModel
-import com.example.healthconnect.codelab.presentation.screen.inputreadings.InputReadingsViewModelFactory
+import com.example.healthconnect.codelab.presentation.screen.activecalories.ActiveCaloriesScreen
+import com.example.healthconnect.codelab.presentation.screen.activecalories.ActiveCaloriesViewModel
+import com.example.healthconnect.codelab.presentation.screen.activecalories.ActiveCaloriesViewModelFactory
+import com.example.healthconnect.codelab.presentation.screen.distancesession.DistanceScreen
+import com.example.healthconnect.codelab.presentation.screen.distancesession.DistanceViewModel
+import com.example.healthconnect.codelab.presentation.screen.distancesession.DistanceViewModelFactory
 import com.example.healthconnect.codelab.presentation.screen.privacypolicy.PrivacyPolicyScreen
+import com.example.healthconnect.codelab.presentation.screen.sleepsession.SleepSessionScreen
+import com.example.healthconnect.codelab.presentation.screen.sleepsession.SleepSessionViewModel
+import com.example.healthconnect.codelab.presentation.screen.sleepsession.SleepSessionViewModelFactory
+import com.example.healthconnect.codelab.presentation.screen.stepssession.StepsScreen
+import com.example.healthconnect.codelab.presentation.screen.stepssession.StepsViewModel
+import com.example.healthconnect.codelab.presentation.screen.stepssession.StepsViewModelFactory
+import com.example.healthconnect.codelab.presentation.screen.vitals.VitalsScreen
+import com.example.healthconnect.codelab.presentation.screen.vitals.VitalsViewModel
+import com.example.healthconnect.codelab.presentation.screen.vitals.VitalsViewModelFactory
 import com.example.healthconnect.codelab.showExceptionSnackbar
+import androidx.health.connect.client.records.HeartRateRecord
+import androidx.health.connect.client.records.HeartRateVariabilityRmssdRecord
+import androidx.health.connect.client.records.RespiratoryRateRecord
+import androidx.health.connect.client.records.RestingHeartRateRecord
 
 /**
  * Provides the navigation in the app.
@@ -72,159 +79,213 @@ fun HealthConnectNavigation(
     ) {
       PrivacyPolicyScreen()
     }
-    composable(Screen.ExerciseSessions.route) {
-      val viewModel: ExerciseSessionViewModel = viewModel(
-        factory = ExerciseSessionViewModelFactory(
+    composable(Screen.SleepSessions.route) {
+      val viewModel: SleepSessionViewModel = viewModel(
+        factory = SleepSessionViewModelFactory(
           healthConnectManager = healthConnectManager
         )
       )
       val permissionsGranted by viewModel.permissionsGranted
       val sessionsList by viewModel.sessionsList
+      val sleepDetails by viewModel.sleepDetails
       val permissions = viewModel.permissions
-      val backgroundReadPermissions = viewModel.backgroundReadPermissions
-      val backgroundReadAvailable by viewModel.backgroundReadAvailable
-      val backgroundReadGranted by viewModel.backgroundReadGranted
-      val historyReadPermissions = viewModel.historyReadPermissions
-      val historyReadAvailable by viewModel.historyReadAvailable
-      val historyReadGranted by viewModel.historyReadGranted
-      val onPermissionsResult = { viewModel.initialLoad() }
       val permissionsLauncher =
         rememberLauncherForActivityResult(viewModel.permissionsLauncher) {
-          onPermissionsResult()
+          // No-op here as SleepSessionScreen handles reloading via its onPermissionsResult
         }
-      ExerciseSessionScreen(
+      SleepSessionScreen(
         permissionsGranted = permissionsGranted,
         permissions = permissions,
-        backgroundReadAvailable = backgroundReadAvailable,
-        backgroundReadGranted = backgroundReadGranted,
-        backgroundReadPermissions = backgroundReadPermissions,
-        historyReadAvailable = historyReadAvailable,
-        historyReadGranted = historyReadGranted,
-        historyReadPermissions = historyReadPermissions,
-        onBackgroundReadClick = {
-          viewModel.enqueueReadStepWorker()
-        },
         sessionsList = sessionsList,
+        sleepDetails = sleepDetails,
         uiState = viewModel.uiState,
-        onInsertClick = {
-          viewModel.insertExerciseSession()
-        },
-        onDetailsClick = { uid ->
-          navController.navigate(Screen.ExerciseSessionDetail.route + "/" + uid)
-        },
         onError = { exception ->
           showExceptionSnackbar(scaffoldState, scope, exception)
         },
-        onPermissionsResult = {
-          viewModel.initialLoad()
+        onPermissionsResult = { start, end ->
+          viewModel.initialLoad(start, end)
         },
         onPermissionsLaunch = { values ->
           permissionsLauncher.launch(values)
         }
       )
     }
-    composable(Screen.ExerciseSessionDetail.route + "/{$UID_NAV_ARGUMENT}") {
-      val uid = it.arguments?.getString(UID_NAV_ARGUMENT)!!
-      val viewModel: ExerciseSessionDetailViewModel = viewModel(
-        factory = ExerciseSessionDetailViewModelFactory(
-          uid = uid,
+    composable(Screen.StepsSessions.route) {
+      val viewModel: StepsViewModel = viewModel(
+        factory = StepsViewModelFactory(
           healthConnectManager = healthConnectManager
         )
       )
       val permissionsGranted by viewModel.permissionsGranted
-      val sessionMetrics by viewModel.sessionMetrics
+      val sessionsList by viewModel.sessionsList
+      val stepsDetails by viewModel.stepsDetails
       val permissions = viewModel.permissions
-      val onPermissionsResult = { viewModel.initialLoad() }
       val permissionsLauncher =
         rememberLauncherForActivityResult(viewModel.permissionsLauncher) {
-          onPermissionsResult()
         }
-      ExerciseSessionDetailScreen(
-        permissions = permissions,
+      StepsScreen(
         permissionsGranted = permissionsGranted,
-        sessionMetrics = sessionMetrics,
+        permissions = permissions,
+        sessionsList = sessionsList,
+        stepsDetails = stepsDetails,
         uiState = viewModel.uiState,
         onError = { exception ->
           showExceptionSnackbar(scaffoldState, scope, exception)
         },
-        onPermissionsResult = {
-          viewModel.initialLoad()
+        onPermissionsResult = { start, end ->
+          viewModel.initialLoad(start, end)
         },
         onPermissionsLaunch = { values ->
           permissionsLauncher.launch(values)
         }
       )
     }
-    composable(Screen.InputReadings.route) {
-      val viewModel: InputReadingsViewModel = viewModel(
-        factory = InputReadingsViewModelFactory(
+    composable(Screen.DistanceSessions.route) {
+      val viewModel: DistanceViewModel = viewModel(
+        factory = DistanceViewModelFactory(
           healthConnectManager = healthConnectManager
         )
       )
       val permissionsGranted by viewModel.permissionsGranted
-      val readingsList by viewModel.readingsList
+      val sessionsList by viewModel.sessionsList
+      val distanceDetails by viewModel.distanceDetails
       val permissions = viewModel.permissions
-      val weeklyAvg by viewModel.weeklyAvg
-      val onPermissionsResult = { viewModel.initialLoad() }
       val permissionsLauncher =
         rememberLauncherForActivityResult(viewModel.permissionsLauncher) {
-          onPermissionsResult()
         }
-      InputReadingsScreen(
+      DistanceScreen(
         permissionsGranted = permissionsGranted,
         permissions = permissions,
-
+        sessionsList = sessionsList,
+        distanceDetails = distanceDetails,
         uiState = viewModel.uiState,
-        onInsertClick = { weightInput ->
-          viewModel.inputReadings(weightInput)
-        },
-        weeklyAvg = weeklyAvg,
-        readingsList = readingsList,
         onError = { exception ->
           showExceptionSnackbar(scaffoldState, scope, exception)
         },
-        onPermissionsResult = {
-          viewModel.initialLoad()
+        onPermissionsResult = { start, end ->
+          viewModel.initialLoad(start, end)
         },
         onPermissionsLaunch = { values ->
           permissionsLauncher.launch(values)
         }
       )
     }
-    composable(Screen.DifferentialChanges.route) {
-      val viewModel: DifferentialChangesViewModel = viewModel(
-        factory = DifferentialChangesViewModelFactory(
+    composable(Screen.ActiveCaloriesSessions.route) {
+      val viewModel: ActiveCaloriesViewModel = viewModel(
+        factory = ActiveCaloriesViewModelFactory(
           healthConnectManager = healthConnectManager
         )
       )
-      val changesToken by viewModel.changesToken
       val permissionsGranted by viewModel.permissionsGranted
+      val sessionsList by viewModel.sessionsList
+      val caloriesDetails by viewModel.caloriesDetails
       val permissions = viewModel.permissions
-      val onPermissionsResult = {viewModel.initialLoad()}
       val permissionsLauncher =
         rememberLauncherForActivityResult(viewModel.permissionsLauncher) {
-          onPermissionsResult()}
-      DifferentialChangesScreen(
+        }
+      ActiveCaloriesScreen(
         permissionsGranted = permissionsGranted,
         permissions = permissions,
-        changesEnabled = changesToken != null,
-        onChangesEnable = { enabled ->
-          viewModel.enableOrDisableChanges(enabled)
-        },
-        changes = viewModel.changes,
-        changesToken = changesToken,
-        onGetChanges = {
-          viewModel.getChanges()
-        },
+        sessionsList = sessionsList,
+        caloriesDetails = caloriesDetails,
         uiState = viewModel.uiState,
         onError = { exception ->
           showExceptionSnackbar(scaffoldState, scope, exception)
         },
-        onPermissionsResult = {
-          viewModel.initialLoad()
+        onPermissionsResult = { start, end ->
+          viewModel.initialLoad(start, end)
         },
         onPermissionsLaunch = { values ->
-          permissionsLauncher.launch(values)}
+          permissionsLauncher.launch(values)
+        }
+      )
+    }
+    composable(Screen.RestingHeartRate.route) {
+      val viewModel: VitalsViewModel<RestingHeartRateRecord> = viewModel(
+        factory = VitalsViewModelFactory(
+          healthConnectManager = healthConnectManager,
+          recordType = RestingHeartRateRecord::class,
+          readFunction = healthConnectManager::readRestingHeartRate
+        )
+      )
+      val permissionsGranted by viewModel.permissionsGranted
+      val vitalsList by viewModel.vitalsList
+      val permissions = viewModel.permissions
+      val permissionsLauncher = rememberLauncherForActivityResult(viewModel.permissionsLauncher) { }
+      VitalsScreen(
+        permissionsGranted = permissionsGranted,
+        permissions = permissions,
+        vitalsList = vitalsList,
+        uiState = viewModel.uiState,
+        onError = { exception -> showExceptionSnackbar(scaffoldState, scope, exception) },
+        onPermissionsResult = { start, end -> viewModel.initialLoad(start, end) },
+        onPermissionsLaunch = { values -> permissionsLauncher.launch(values) }
+      )
+    }
+    composable(Screen.HeartRate.route) {
+      val viewModel: VitalsViewModel<HeartRateRecord> = viewModel(
+        factory = VitalsViewModelFactory(
+          healthConnectManager = healthConnectManager,
+          recordType = HeartRateRecord::class,
+          readFunction = healthConnectManager::readHeartRate
+        )
+      )
+      val permissionsGranted by viewModel.permissionsGranted
+      val vitalsList by viewModel.vitalsList
+      val permissions = viewModel.permissions
+      val permissionsLauncher = rememberLauncherForActivityResult(viewModel.permissionsLauncher) { }
+      VitalsScreen(
+        permissionsGranted = permissionsGranted,
+        permissions = permissions,
+        vitalsList = vitalsList,
+        uiState = viewModel.uiState,
+        onError = { exception -> showExceptionSnackbar(scaffoldState, scope, exception) },
+        onPermissionsResult = { start, end -> viewModel.initialLoad(start, end) },
+        onPermissionsLaunch = { values -> permissionsLauncher.launch(values) }
+      )
+    }
+    composable(Screen.RespiratoryRate.route) {
+      val viewModel: VitalsViewModel<RespiratoryRateRecord> = viewModel(
+        factory = VitalsViewModelFactory(
+          healthConnectManager = healthConnectManager,
+          recordType = RespiratoryRateRecord::class,
+          readFunction = healthConnectManager::readRespiratoryRate
+        )
+      )
+      val permissionsGranted by viewModel.permissionsGranted
+      val vitalsList by viewModel.vitalsList
+      val permissions = viewModel.permissions
+      val permissionsLauncher = rememberLauncherForActivityResult(viewModel.permissionsLauncher) { }
+      VitalsScreen(
+        permissionsGranted = permissionsGranted,
+        permissions = permissions,
+        vitalsList = vitalsList,
+        uiState = viewModel.uiState,
+        onError = { exception -> showExceptionSnackbar(scaffoldState, scope, exception) },
+        onPermissionsResult = { start, end -> viewModel.initialLoad(start, end) },
+        onPermissionsLaunch = { values -> permissionsLauncher.launch(values) }
+      )
+    }
+    composable(Screen.HeartRateVariability.route) {
+      val viewModel: VitalsViewModel<HeartRateVariabilityRmssdRecord> = viewModel(
+        factory = VitalsViewModelFactory(
+          healthConnectManager = healthConnectManager,
+          recordType = HeartRateVariabilityRmssdRecord::class,
+          readFunction = healthConnectManager::readHeartRateVariability
+        )
+      )
+      val permissionsGranted by viewModel.permissionsGranted
+      val vitalsList by viewModel.vitalsList
+      val permissions = viewModel.permissions
+      val permissionsLauncher = rememberLauncherForActivityResult(viewModel.permissionsLauncher) { }
+      VitalsScreen(
+        permissionsGranted = permissionsGranted,
+        permissions = permissions,
+        vitalsList = vitalsList,
+        uiState = viewModel.uiState,
+        onError = { exception -> showExceptionSnackbar(scaffoldState, scope, exception) },
+        onPermissionsResult = { start, end -> viewModel.initialLoad(start, end) },
+        onPermissionsLaunch = { values -> permissionsLauncher.launch(values) }
       )
     }
   }

@@ -64,7 +64,7 @@ fun DrawerItem(
 fun DrawerItemPreview() {
   HealthConnectTheme {
     DrawerItem(
-      item = Screen.ExerciseSessions,
+      item = Screen.SleepSessions,
       selected = true,
       onItemClick = {}
     )

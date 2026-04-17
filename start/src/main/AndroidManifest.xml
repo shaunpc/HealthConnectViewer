@@ -13,6 +13,16 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
   <!-- TODO: Required to specify which Health Connect permissions the app can request -->
+  <uses-permission android:name="android.permission.health.READ_HEART_RATE"/>
+  <uses-permission android:name="android.permission.health.READ_STEPS"/>
+  <uses-permission android:name="android.permission.health.READ_TOTAL_CALORIES_BURNED"/>
+  <uses-permission android:name="android.permission.health.READ_RESTING_HEART_RATE"/>
+  <uses-permission android:name="android.permission.health.READ_SLEEP"/>
+  <uses-permission android:name="android.permission.health.READ_HEART_RATE"/>
+  <uses-permission android:name="android.permission.health.READ_HEART_RATE_VARIABILITY"/>
+  <uses-permission android:name="android.permission.health.READ_DISTANCE"/>
+  <uses-permission android:name="android.permission.health.READ_ACTIVE_CALORIES_BURNED"/>
+  <uses-permission android:name="android.permission.health.READ_RESPIRATORY_RATE"/>
 
   <application
       android:allowBackup="true"
@@ -31,11 +41,18 @@
         <category android:name="android.intent.category.LAUNCHER" />
       </intent-filter>
 
-      <!-- TODO: Add intent filter to handle permission rationale intent -->
+      <!-- Add intent filter to handle permission rationale intent -->
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW_PERMISSION_USAGE"/>
+        <category android:name="android.intent.category.HEALTH_PERMISSIONS"/>
+      </intent-filter>
 
     </activity>
   </application>
 
-  <!-- TODO: declare Health Connect visibility -->
+  <!-- declare Health Connect visibility -->
+  <queries>
+    <package android:name="com.google.android.apps.healthdata" />
+  </queries>
 
 </manifest>

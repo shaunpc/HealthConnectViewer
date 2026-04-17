@@ -28,10 +28,14 @@ const val UID_NAV_ARGUMENT = "uid"
  *     all screens in the navigation graph are intended to be directly reached from the menu).
  */
 enum class Screen(val route: String, val titleId: Int, val hasMenuItem: Boolean = true) {
+  RestingHeartRate("resting_heart_rate", R.string.resting_heart_rate_sessions),
+  HeartRate("heart_rate", R.string.heart_rate_sessions),
+  RespiratoryRate("respiratory_rate", R.string.respiratory_rate_sessions),
+  HeartRateVariability("hrv", R.string.hrv_sessions),
   WelcomeScreen("welcome_screen", R.string.welcome_screen, false),
-  ExerciseSessions("exercise_sessions", R.string.exercise_sessions),
-  ExerciseSessionDetail("exercise_session_detail", R.string.exercise_session_detail, false),
-  InputReadings("input_readings", R.string.input_readings),
-  DifferentialChanges("differential_changes", R.string.differential_changes),
+  SleepSessions("sleep_sessions", R.string.sleep_sessions),
+  StepsSessions("steps_sessions", R.string.steps_sessions),
+  DistanceSessions("distance_sessions", R.string.distance_sessions),
+  ActiveCaloriesSessions("active_calories_sessions", R.string.active_calories_sessions),
   PrivacyPolicy("privacy_policy", R.string.privacy_policy, false)
 }

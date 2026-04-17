@@ -15,7 +15,7 @@
  */
 
 buildscript {
-    ext.kotlin_version = '1.8.0'
+    ext.kotlin_version = '2.2.10'
     ext {
         activity_compose_version = '1.5.1'
         hilt_navigation_compose_version = '1.0.0'
@@ -29,7 +29,7 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:8.7.3'
+        classpath 'com.android.tools.build:gradle:9.1.1'
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
 
         // NOTE: Do not place your application dependencies here; they belong
@@ -39,6 +39,7 @@ buildscript {
 
 plugins {
     id "com.diffplug.spotless" version "5.0.0"
+    id 'org.jetbrains.kotlin.plugin.compose' version '2.2.10' apply false
 }
 
 subprojects {
